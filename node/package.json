@@ -4,15 +4,28 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild ./src/server.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/server.js --packages=external",
+    "dev": "tsx src/server.ts",
+    "build": "esbuild ./src/server.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/server.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "deepcode-cli": "github:doraemon-hub-art/deepcode-cli#feat_confirm_hook"
+    "chalk": "^5.6.2",
+    "deepcode-cli": "file:/home/xuan/workspace/code/my/deepcode-cli-my/deepcode-cli",
+    "ejs": "^6.0.1",
+    "gradient-string": "^3.0.0",
+    "gray-matter": "^4.0.3",
+    "ignore": "^7.0.5",
+    "ink": "^6.8.0",
+    "ink-gradient": "^4.0.0",
+    "openai": "^6.39.0",
+    "react": "^19.2.6",
+    "undici": "^7.26.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
     "typescript": "^5.8.0"
   }
 }
