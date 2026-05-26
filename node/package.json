@@ -1,0 +1,18 @@
+{
+  "name": "deepcode-nvim-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild ./src/server.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/server.js --packages=external",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "deepcode-cli": "github:doraemon-hub-art/deepcode-cli#feat_confirm_hook"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
