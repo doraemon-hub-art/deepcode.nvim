@@ -1,12 +1,16 @@
 local M = {}
 
 local job_id = nil
-local node_path = nil
+local server_path = nil
 local pending_callbacks = {}
 local partial_line = ""
 
+-- derive plugin root from module path (e.g. .../deepcode.nvim/lua/deepcode/rpc.lua → .../deepcode.nvim)
+local module_path = package.searchpath("deepcode.rpc", package.path)
+local plugin_dir = module_path and vim.fn.fnamemodify(module_path, ":h:h:h") or vim.fn.stdpath("data") .. "/lazy/deepcode.nvim"
+
 function M.setup(config)
-  node_path = vim.fn.expand(vim.fn.stdpath("data") .. "/site/pack/packer/start/deepcode.nvim/node/dist/server.js")
+  server_path = plugin_dir .. "/node/dist/server.js"
 end
 
 function M.ensure_started()
@@ -17,9 +21,7 @@ function M.ensure_started()
 end
 
 function M.start()
-  local server_path = vim.fn.stdpath("data") .. "/deepcode-nvim/node/dist/server.js"
   job_id = vim.fn.jobstart({ "node", server_path }, {
-    rpc = M,
     on_stdout = function(_, data)
       if not data then
         return

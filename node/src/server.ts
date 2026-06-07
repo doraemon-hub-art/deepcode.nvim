@@ -1,15 +1,15 @@
 import OpenAI from "openai";
 import * as fs from "fs";
 import * as path from "path";
-import { getTools } from "/home/xuan/workspace/code/my/deepcode-cli-my/deepcode-cli/src/prompt.ts";
-import { handleBashTool } from "/home/xuan/workspace/code/my/deepcode-cli-my/deepcode-cli/src/tools/bash-handler.ts";
-import { handleReadTool } from "/home/xuan/workspace/code/my/deepcode-cli-my/deepcode-cli/src/tools/read-handler.ts";
-import { handleWriteTool } from "/home/xuan/workspace/code/my/deepcode-cli-my/deepcode-cli/src/tools/write-handler.ts";
-import { handleEditTool } from "/home/xuan/workspace/code/my/deepcode-cli-my/deepcode-cli/src/tools/edit-handler.ts";
-import { handleAskUserQuestionTool } from "/home/xuan/workspace/code/my/deepcode-cli-my/deepcode-cli/src/tools/ask-user-question-handler.ts";
-import { handleUpdatePlanTool } from "/home/xuan/workspace/code/my/deepcode-cli-my/deepcode-cli/src/tools/update-plan-handler.ts";
-import { handleWebSearchTool } from "/home/xuan/workspace/code/my/deepcode-cli-my/deepcode-cli/src/tools/web-search-handler.ts";
-import type { ToolExecutionContext } from "/home/xuan/workspace/code/my/deepcode-cli-my/deepcode-cli/src/tools/executor.ts";
+import { getTools } from "/home/xuanxuan/workspace/code/deepcode-cli/src/prompt.ts";
+import { handleBashTool } from "/home/xuanxuan/workspace/code/deepcode-cli/src/tools/bash-handler.ts";
+import { handleReadTool } from "/home/xuanxuan/workspace/code/deepcode-cli/src/tools/read-handler.ts";
+import { handleWriteTool } from "/home/xuanxuan/workspace/code/deepcode-cli/src/tools/write-handler.ts";
+import { handleEditTool } from "/home/xuanxuan/workspace/code/deepcode-cli/src/tools/edit-handler.ts";
+import { handleAskUserQuestionTool } from "/home/xuanxuan/workspace/code/deepcode-cli/src/tools/ask-user-question-handler.ts";
+import { handleUpdatePlanTool } from "/home/xuanxuan/workspace/code/deepcode-cli/src/tools/update-plan-handler.ts";
+import { handleWebSearchTool } from "/home/xuanxuan/workspace/code/deepcode-cli/src/tools/web-search-handler.ts";
+import type { ToolExecutionContext } from "/home/xuanxuan/workspace/code/deepcode-cli/src/tools/executor.ts";
 
 let openaiClient: OpenAI | null = null;
 let currentModel = "deepseek-v4-flash";
